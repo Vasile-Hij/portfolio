@@ -2,7 +2,7 @@
 
 Personal portfolio site for Vasile Hij, backend developer (Python & Django): data integrations, data quality, Airflow pipelines, databases, and AI agents with LLM orchestration. A Digital Wire Labs (DWL) company site.
 
-Live at [vasilehij.com](https://www.vasilehij.com)
+Live at [vasilehij.com](https://vasilehij.com)
 
 ## Stack
 
