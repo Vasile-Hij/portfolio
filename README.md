@@ -1,6 +1,6 @@
 # Vasile Hij — Personal Portfolio
 
-Personal portfolio site for Vasile Hij, Python Django developer. A Digital Wire Labs (DWL) company site.
+Personal portfolio site for Vasile Hij, backend developer (Python & Django): data integrations, data quality, Airflow pipelines, databases, and AI agents with LLM orchestration. A Digital Wire Labs (DWL) company site.
 
 Live at [vasilehij.com](https://www.vasilehij.com)
 
@@ -14,13 +14,26 @@ Live at [vasilehij.com](https://www.vasilehij.com)
 
 ## Features
 
-- Light / dark mode toggle with localStorage persistence (dark by default)
-- Responsive layout — desktop nav collapses to hamburger menu on mobile
-- Tech stack displayed as categorised cards
-- Contact form powered by Formspree
-- Scroll-to-top / scroll-to-bottom button
+- Sections: About, Stack, Projects, Experience, Education, Contact
+- Light / auto / dark theme switch ("auto" follows the OS by default), saved in localStorage, with no flash of the wrong theme on load; keyboard-operable (arrow keys)
+- Project illustrations in light and dark variants that follow the theme
+- Terminal-style layout in purple: single-column sections, two-column project grid on desktop
+- Responsive, with visible keyboard focus and inline SVG icons (no icon font)
+- Contact form powered by Formspree, plus email with a copy button
+- Back-to-top button
 - No cookies, no tracking, no personal data collected
 - SEO meta tags + Open Graph + robots.txt + sitemap.xml
+
+## Project layout
+
+```
+index.html            page markup + the inline pre-paint theme script
+favicon.ico
+assets/css/style.css  styles (light and dark variables)
+assets/js/script.js   theme switch, back-to-top, copy button
+assets/img/           project illustrations (<name>_light.svg / <name>_dark.svg)
+assets/icons/         favicon SVG/PNGs and the web manifest
+```
 
 ## Local development
 
