@@ -4,169 +4,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vasile Hij — Python Django Developer</title>
+    <title>Vasile Hij — Backend Developer (Python &amp; Django)</title>
     <meta name="description"
-        content="Vasile Hij is a Python Django developer specialising in RESTful APIs, data pipelines, containerised infrastructure, and IoT home-lab projects. A Digital Wire Labs (DWL) company site." />
+        content="Vasile Hij is a backend developer working in Python and Django: data integrations, data quality, Apache Airflow pipelines, databases, and AI agents with LLM orchestration. A Digital Wire Labs (DWL) site." />
     <meta name="keywords"
-        content="Vasile Hij, Python developer, Django, Vue.js, Docker, Kubernetes, AWS, PostgreSQL, REST API, Digital Wire Labs, DWL" />
-    <meta property="og:title" content="Vasile Hij — Python Django Developer" />
+        content="Vasile Hij, backend developer, Python, Django, Django REST Framework, Pydantic, Apache Airflow, Playwright, PostgreSQL, MySQL, CockroachDB, Docker, Kubernetes, AI agents, LLM orchestration, Digital Wire Labs, DWL" />
+    <meta property="og:title" content="Vasile Hij — Backend Developer (Python &amp; Django)" />
     <meta property="og:description"
-        content="Python Django developer building RESTful APIs, data pipelines, and containerised infrastructure. A Digital Wire Labs (DWL) company site." />
+        content="Backend developer in Python and Django: data integrations, data quality, Airflow pipelines, databases, and AI agents with LLM orchestration." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vasilehij.com/" />
-    <link rel="icon" type="image/png" href="fav.ico">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.min.css" />
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="assets/icons/site.webmanifest">
+    <script>
+        // Theme (light / auto / dark), resolved before first paint so there is no flash.
+        // Exposed as window.siteTheme for assets/js/script.js: the only place theme logic lives.
+        (function () {
+            var KEY = 'theme';
+            var MODES = ['light', 'auto', 'dark'];
+            var DEFAULT_MODE = 'auto';
+            var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+            // Storage can throw (privacy modes, blocked cookies): treat that as "nothing saved".
+            function readMode() {
+                try {
+                    var saved = localStorage.getItem(KEY);
+                    return MODES.indexOf(saved) > -1 ? saved : DEFAULT_MODE;
+                } catch (e) {
+                    return DEFAULT_MODE;
+                }
+            }
+
+            function saveMode(m) {
+                try { localStorage.setItem(KEY, m); } catch (e) { /* not remembered, still applied */ }
+            }
+
+            var mode = readMode();
+
+            function apply(m) {
+                mode = m;
+                var dark = m === 'dark' || (m === 'auto' && media.matches);
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-mode', m);
+            }
+
+            apply(mode);
+
+            window.siteTheme = {
+                MODES: MODES,
+                media: media,
+                get mode() { return mode; },
+                apply: apply,
+                choose: function (m) { saveMode(m); apply(m); }
+            };
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
-    <nav id="nav">
-        <div class="hamburger-wrapper">
-            <button class="hamburger" id="hamburger" onclick="toggleMenu(event)" aria-label="Menu">&#9776;</button>
-            <div class="dropdown-menu" id="dropdown-menu">
-                <a href="#about" onclick="closeMenu()">ABOUT</a>
-                <a href="#projects" onclick="closeMenu()">PROJECTS</a>
-                <a href="#contact" onclick="closeMenu()">CONTACT</a>
-                <a href="https://github.com/Vasile-Hij" target="_blank" title="GitHub"><i class="fab fa-github"></i>
-                    GitHub</a>
-                <a href="https://www.linkedin.com/in/vasile-hij/" target="_blank" title="LinkedIn"><i
-                        class="fab fa-linkedin-in"></i> LinkedIn</a>
-            </div>
-            <a href="#projects" onclick="closeMenu()">PROJECTS</a>
-            <a href="https://github.com/Vasile-Hij" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/vasile-hij/" target="_blank" title="LinkedIn"><i
-                    class="fab fa-linkedin-in"></i></a>
-        </div>
-        <div class="nav-links" id="nav-links">
-            <a href="#about">ABOUT</a>
-            <a href="#projects">PROJECTS</a>
-            <a href="#contact">CONTACT</a>
-            <a href="https://github.com/Vasile-Hij" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/vasile-hij/" target="_blank" title="LinkedIn"><i
-                    class="fab fa-linkedin-in"></i></a>
-        </div>
-        <div class="theme-switch-wrapper">
-            <span id="toggle-icon">
-                <span class="toggle-text">Light Mode</span>
-                <i class="fas fa-sun"></i>
-            </span>
-            <label class="theme-switch">
-                <input type="checkbox">
-                <div class="slider round"></div>
-            </label>
-        </div>
-    </nav>
-    <section id="home">
-        <div class="title-group">
-            <h3>Welcome to my portofolio!</h3>
-            <h1>Vasile Hij - Python Django developer</h1>
-        </div>
-    </section>
-    <section id="about">
-        <div class="text-box" id="text-box">
-            <p>I build backend systems with Python and Django, designing RESTful APIs, data pipelines with Pandas and
-                Airflow, and relational schemas on MySQL. On the frontend I work with Vue.js and vanilla JavaScript,
-                keeping the interface functional and responsive without over-engineering it.</p>
-            <p>On the infrastructure side I containerize workloads with Docker, orchestrate them on Kubernetes (K8s and
-                K3s), and deploy to AWS and Hetzner from a Linux-first environment. I manage source control through Git
-                with GitHub and Bitbucket, track work in Jira and Confluence, and validate APIs with Postman before they
-                ship.</p>
-            <p>Beyond the day job I run a home lab where I self-host services on Proxmox, manage storage with TrueNAS
-                and Synology, automate the network with Omada, and prototype IoT devices using ESP32 and Arduino under
-                Home Assistant. Golang and C++ come in handy at the lower levels of that stack.</p>
-        </div>
-        <h1>My stack</h1>
-        <div class="stack-categories">
-            <div class="stack-category cat-1">
-                <div class="category-header">Languages &amp; Frameworks</div>
-                <div class="category-items">
-                    <span>Python</span><span>Django</span><span>Vue.js</span><span>JS</span><span>CSS</span><span>C++</span><span>Golang</span>
-                </div>
-            </div>
-            <div class="stack-category cat-2">
-                <div class="category-header">Data &amp; Analytics</div>
-                <div class="category-items">
-                    <span>SQL</span><span>MySQL</span><span>PostgreSQL</span><span>Percona</span><span>InnoDB</span><span>Pandas</span><span>Redis</span>
-                </div>
-            </div>
-            <div class="stack-category cat-3">
-                <div class="category-header">DevOps &amp; Containers</div>
-                <div class="category-items">
-                    <span>Docker</span><span>K8s</span><span>K3s</span><span>Airflow</span><span>Celery</span><span>RabbitMQ</span>
-                </div>
-            </div>
-            <div class="stack-category cat-4">
-                <div class="category-header">Cloud &amp; Infrastructure</div>
-                <div class="category-items">
-                    <span>AWS</span><span>Hetzner</span><span>Minio</span><span>Linux</span><span>MacOS</span><span>WSL
-                        2</span>
-                </div>
-            </div>
-            <div class="stack-category cat-5">
-                <div class="category-header">Tools &amp; Collaboration</div>
-                <div class="category-items">
-                    <span>Git</span><span>GitHub</span><span>Bitbucket</span><span>Jira</span><span>Confluence</span><span>Postman</span><span>Grafana</span><span>Other
-                        tools</span>
-                </div>
-            </div>
-            <div class="stack-category cat-6">
-                <div class="category-header">IoT &amp; Home Lab</div>
-                <div class="category-items">
-                    <span>ESP32</span><span>Arduino</span><span>Home
-                        Assistant</span><span>Proxmox</span><span>Omada</span><span>TrueNAS</span><span>Synology</span>
-                </div>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a href="#top" class="brand">vasilehij.com</a>
+            <span class="topbar-tagline">Python · Django · DevOps · AI Agents · LLMs</span>
+            <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+                <button type="button" data-mode="light" role="radio" aria-checked="false" tabindex="-1" aria-label="Light theme"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>light</span></button>
+                <button type="button" data-mode="auto" role="radio" aria-checked="true" tabindex="0" aria-label="Auto theme, follows system"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>auto</span></button>
+                <button type="button" data-mode="dark" role="radio" aria-checked="false" tabindex="-1" aria-label="Dark theme"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>dark</span></button>
             </div>
         </div>
-    </section>
-    <section id="projects">
-        <h1>GitHub repos</h1>
-        <div class="projects-container">
+    </header>
 
-            <div class="image-container">
-                <h2>Python data structure and algorithms</h2>
-                <a href="https://github.com/Vasile-Hij/advent_of_code_puzzle" target="_blank" title="Advent of Code">
+    <main class="wrap" id="top">
+        <section class="hero">
+            <p class="prompt"><span class="accent">$</span> whoami</p>
+            <h1>Vasile Hij</h1>
+            <p class="hero-role">Backend Developer <span class="muted">— Python &amp; Django</span></p>
+            <p class="location"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Suceava, Romania / London, Manchester, UK</p>
+            <p class="tagline">I build systems that collect data, check it and keep it flowing reliably: APIs, crawlers, Airflow pipelines and databases, from first model to production. I work with AI agents and LLMs, writing the rules and skills that guide them.</p>
+            <nav class="links">
+                <a href="#about">about</a>
+                <a href="#stack">stack</a>
+                <a href="#projects">projects</a>
+                <a href="#experience">experience</a>
+                <a href="#education">education</a>
+                <a href="#contact">contact</a>
+                <a href="https://github.com/Vasile-Hij" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> github</a>
+                <a href="https://www.linkedin.com/in/vasile-hij/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm6.5 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg> linkedin</a>
+            </nav>
+        </section>
 
-                    <img src="img/weather_light.svg" alt="Django React" id="image1">
+        <section id="about">
+            <h2 class="section-title"><span class="num">01</span> ABOUT <span class="sub">// the short version</span></h2>
+            <ul class="bullets about-list">
+                <li><strong>Backend developer, 4+ years in Python and Django.</strong> I own what I build end to end: data modeling, APIs, background jobs, deployment and monitoring.</li>
+                <li><strong>Data integrations.</strong> I've built and maintained integrations with dozens of external sources: APIs, feeds and crawlers, with Playwright and selectolax doing the browser work and HTML parsing.</li>
+                <li><strong>Data quality.</strong> Pydantic validation and AI-based integrity checks catch bad records before they reach users, cutting manual review. I also use AI to rewrite, improve and translate content.</li>
+                <li><strong>Pipelines and infrastructure.</strong> Scheduled work runs on Apache Airflow, about 300 jobs that I brought over from Kubernetes with generated DAGs rather than hand rewrites. I ship with Docker and Kubernetes and watch everything in Grafana.</li>
+                <li><strong>AI agents and LLMs.</strong> I write rules and skills that steer AI coding agents, and orchestrate LLM steps inside data pipelines for integrity checks, rewriting and translation.</li>
+                <li><strong>Databases.</strong> I handle data modeling, migrations and index tuning on MySQL, PostgreSQL and CockroachDB, so slow queries get faster.</li>
+                <li><strong>What I care about:</strong> data you can trust, pipelines that keep improving, and shipping code that works.</li>
+            </ul>
+            <p class="muted">On the side I tinker with a small home lab: Proxmox, TrueNAS and Home Assistant, plus a few ESP32 gadgets.</p>
+        </section>
+
+        <section id="stack">
+            <h2 class="section-title"><span class="num">02</span> STACK <span class="sub">// the kit</span></h2>
+            <dl class="stack">
+                <dt>Languages &amp; Frameworks</dt>
+                <dd><span>Python</span><span>Django</span><span>Django REST Framework</span><span>Pydantic</span><span>Vue.js</span><span>JS</span><span>Golang</span><span>CSS</span></dd>
+                <dt>Data &amp; Analytics</dt>
+                <dd><span>MySQL</span><span>PostgreSQL</span><span>CockroachDB</span><span>SQL</span><span>Percona</span><span>InnoDB</span><span>Redis</span><span>Pandas</span></dd>
+                <dt>Scraping &amp; Automation</dt>
+                <dd><span>Playwright</span><span>selectolax</span><span>Crawling</span></dd>
+                <dt>DevOps &amp; Containers</dt>
+                <dd><span>Docker</span><span>K8s</span><span>K3s</span><span>Apache Airflow</span><span>Celery</span><span>RabbitMQ</span></dd>
+                <dt>Cloud &amp; Infrastructure</dt>
+                <dd><span>AWS</span><span>Hetzner</span><span>Minio</span><span>MacOS</span><span>WSL 2</span><span>Linux (Ubuntu, Ubuntu Server, Debian, Fedora, Manjaro, Pop!_OS, NixOS)</span></dd>
+                <dt>Tools &amp; Collaboration</dt>
+                <dd><span>Git</span><span>GitHub</span><span>Bitbucket</span><span>Jira</span><span>Confluence</span><span>Postman</span><span>Grafana</span></dd>
+                <dt>IoT &amp; Home Lab</dt>
+                <dd><span>ESP32</span><span>Arduino</span><span>Home Assistant</span><span>Proxmox</span><span>Omada</span><span>TrueNAS</span><span>Synology</span></dd>
+            </dl>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title"><span class="num">03</span> PROJECTS <span class="sub">// side work</span></h2>
+            <div class="projects">
+                <a class="project" href="https://github.com/Vasile-Hij/inverter-daxtromn-agh-controller" target="_blank" rel="noopener">
+                    <img class="theme-img theme-img--light" src="assets/img/solar_light.svg" alt="Energy flow between solar, grid, battery and home" loading="lazy" width="480" height="180">
+                    <img class="theme-img theme-img--dark" src="assets/img/solar_dark.svg" alt="Energy flow between solar, grid, battery and home" loading="lazy" width="480" height="180">
+                    <div>
+                        <h3>Inverter Daxtromn AGH Controller</h3>
+                        <p>Raspberry Pi controller for a 10.2 kW solar inverter and LiFePO4 battery: battery strategy, N-PE bonding relay and Home Assistant over MQTT.</p>
+                        <span class="tag">Python</span><span class="tag">Raspberry Pi</span><span class="tag">MQTT</span><span class="tag">Home Assistant</span>
+                    </div>
+                </a>
+                <a class="project" href="https://github.com/Vasile-Hij/advent_of_code_puzzle" target="_blank" rel="noopener">
+                    <img class="theme-img theme-img--light" src="assets/img/aoc_light.svg" alt="Advent calendar with stars and a code tree" loading="lazy" width="480" height="180">
+                    <img class="theme-img theme-img--dark" src="assets/img/aoc_dark.svg" alt="Advent calendar with stars and a code tree" loading="lazy" width="480" height="180">
+                    <div>
+                        <h3>Advent Of Code Puzzle</h3>
+                        <p>Python data structures and algorithms through Advent of Code puzzles.</p>
+                        <span class="tag">Python</span>
+                    </div>
+                </a>
+                <a class="project" href="https://github.com/Vasile-Hij/Parkside_Mower_HA" target="_blank" rel="noopener">
+                    <img class="theme-img theme-img--light" src="assets/img/mower_light.svg" alt="Robot mower with two zones controlled from Home Assistant" loading="lazy" width="480" height="180">
+                    <img class="theme-img theme-img--dark" src="assets/img/mower_dark.svg" alt="Robot mower with two zones controlled from Home Assistant" loading="lazy" width="480" height="180">
+                    <div>
+                        <h3>Integrations of non-smart mower Parkside in Home Assistant</h3>
+                        <p>Makes a non-smart robot lawn mower smart: ESPHome inside the mower, two mowing zones, battery protection and theft alarm in Home Assistant.</p>
+                        <span class="tag">ESPHome</span><span class="tag">ESP8266</span><span class="tag">Home Assistant</span>
+                    </div>
+                </a>
+                <a class="project" href="https://github.com/Vasile-Hij/light-dark-mode-theme" target="_blank" rel="noopener">
+                    <img class="theme-img theme-img--light" src="assets/img/light-dark_light.svg" alt="Light and dark theme illustration" loading="lazy" width="480" height="180">
+                    <img class="theme-img theme-img--dark" src="assets/img/light-dark_dark.svg" alt="Light and dark theme illustration" loading="lazy" width="480" height="180">
+                    <div>
+                        <h3>Light Dark Mode Theme</h3>
+                        <p>This site. Plain HTML, CSS and JS with a light / auto / dark theme.</p>
+                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+                    </div>
                 </a>
             </div>
-            <div class="image-container">
-                <a href="https://github.com/Vasile-Hij/excels-pandas/blob/main/excels-pandas.ipynb" target="_blank"
-                    title="Pandas with Jupyter">
-                    <h2>Pandas with Jupyter</h2>
-                    <img src="img/charts_light.svg" alt="Pandas with Jupyter" id="image2">
-                </a>
-            </div>
-            <div class="image-container">
-                <a href="https://github.com/Vasile-Hij/light-dark-mode-theme" target="_blank"
-                    title="Light Dark Mode Website Theme">
-                    <h2>Light/Dark mode app</h2>
-                    <img src="img/light-dark_light.svg" alt="Light Dark Mode Website Theme" id="image3">
-                </a>
-            </div>
-            <div class="image-container">
-                <a href="https://github.com/Vasile-Hij/quiz-game" target="_blank" title="Quiz Game">
-                    <h2>Quiz game</h2>
-                    <img src="img/quiz_light.svg" alt="Quiz Game" id="image4">
-                </a>
-            </div>
-        </div>
-    </section>
-    <section id="contact">
-        <h1>Contact</h1>
-        <form class="contact-form" action="https://formspree.io/f/mbdqgldo" method="POST">
-            <input type="text" name="name" placeholder="Your name" required>
-            <input type="email" name="email" placeholder="Your email" required>
-            <textarea name="message" placeholder="Your message" rows="5" required></textarea>
-            <button type="submit" class="primary">Send message</button>
-        </form>
-    </section>
-    <footer class="footer">
-        <h5>This site does not collect cookies, tracking data, or any personal information.</h5>
-        <h5>&nbsp;</h5>
-        <h5>© 2026 vasilehij.com - a Digital Wire Labs (DWL) company site</h5>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title"><span class="num">04</span> EXPERIENCE <span class="sub">// the jobs</span></h2>
+            <div class="entry-head"><h3 class="entry-title">Back End Developer <span class="org">@ DontPayFull</span></h3><span class="entry-meta">Contract · remote · Mar 2025 – Present</span></div>
+            <ul class="bullets">
+                <li>Built a new Django site from scratch: data models, filtering and search over the collected data</li>
+                <li>Added AI-based checks that verify data integrity, and used AI to rewrite and improve texts and translate content</li>
+                <li>Migrated about 300 K3s/K8s jobs and cronjobs to Apache Airflow, writing generators that turn the old job definitions into Airflow DAGs</li>
+                <li>Wrote rules and skills for AI coding agents, and orchestrated LLM steps in the data pipelines</li>
+                <li>Wrote data migrations and reworked database indexes to speed up slow queries</li>
+                <li>Ran scheduled pipelines on Airflow, with Pandas for transforms and MySQL / PostgreSQL for storage</li>
+                <li>Monitored pipeline and service health in Grafana</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Junior Django Developer <span class="org">@ DontPayFull</span></h3><span class="entry-meta">Full-time · remote · Nov 2022 – Feb 2025</span></div>
+            <ul class="bullets">
+                <li>Built Django dashboards and internal tools end to end, from models and business logic to forms, filterable tables and templates</li>
+                <li>Refactored the integration layer for dozens of external data sources and moved browser automation from JavaScript to Python with Playwright</li>
+                <li>Integrated new APIs and data feeds, kept ingestion running across many external sources, and traced data-sync issues to their root cause, shipping fixes and historical backfills</li>
+                <li>Improved and built crawlers with Playwright, using selectolax for fast HTML parsing</li>
+                <li>Introduced Pydantic-based validation for third-party data, catching bad records before publication and cutting manual review</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Data Entry Specialist <span class="org">@ PenVenture</span></h3><span class="entry-meta">Full-time · Rădăuți, Romania · Jan 2022 – Jul 2022</span></div>
+            <ul class="bullets">
+                <li>Managed stock, product variations and prices in Excel, with basic accounting</li>
+                <li>Managed the Shopify product catalog</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Internet of Things <span class="org">@ Self-employed</span></h3><span class="entry-meta">Hybrid · Suceava, Romania · Jan 2021 – Dec 2021</span></div>
+            <ul class="bullets">
+                <li>Set up bare-metal servers with Proxmox, TrueNAS and Home Assistant</li>
+                <li>Built sensor and relay automations on ESP32 and ESP8266</li>
+                <li>Collected energy data from inverters, batteries and smart meters on a Raspberry Pi and sent it to Home Assistant over MQTT</li>
+                <li>Installed automation and CCTV for houses and warehouses</li>
+            </ul>
+            <p class="exp-divider">// before tech</p>
+            <div class="entry-head"><h3 class="entry-title">Site Supervisor <span class="org">@ Careys</span></h3><span class="entry-meta">Full-time · Manchester, UK · Apr 2017 – Dec 2020</span></div>
+            <ul class="bullets">
+                <li>Managed and trained the site team, and planned logistics around other contractors’ schedules</li>
+                <li>Automated inventory data with Excel and VBA scripts, and built sheets to cost hired equipment</li>
+                <li>Resolved discrepancies and negotiated prices to close contracts, while keeping work areas safe</li>
+                <li>Projects: Ferrybridge Power Station 3 (Leeds), Manchester New Square, Greengate Salford, plus work in St John’s Manchester, Dagenham, Sheffield and Doncaster</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Volunteer <span class="org">@ Careys Foundation</span></h3><span class="entry-meta">Seasonal · UK · Sep 2016 – Feb 2020</span></div>
+            <ul class="bullets">
+                <li>Raised funds through charity cycling rides in England and Scotland, including 5 Ferries and a 24-hour cycling marathon</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Joiner (formwork) <span class="org">@ Careys</span></h3><span class="entry-meta">Full-time · Glasgow, UK · Jan 2016 – Mar 2017</span></div>
+            <ul class="bullets">
+                <li>Formwork and joinery on the Macallan Distillery (Moray) and Kilmarnock High School</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Sales Analyst <span class="org">@ Automatist</span></h3><span class="entry-meta">Full-time · Rădăuți, Romania · Jul 2014 – Dec 2015</span></div>
+            <ul class="bullets">
+                <li>Ran Facebook and Google ads with SEO, managed stock and product listings, and handled customer support</li>
+                <li>Maintained database tables, produced reports and fixed bugs</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Teaching Assistant <span class="org">@ Economic High School</span></h3><span class="entry-meta">Apprenticeship · Iași, Romania · Sep 2013 – Jun 2014</span></div>
+            <ul class="bullets">
+                <li>Taught modern history and encouraged teamwork through group homework projects</li>
+            </ul>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title"><span class="num">05</span> EDUCATION <span class="sub">// the studies</span></h2>
+            <div class="entry-head"><h3 class="entry-title">Master’s Degree, Computer Science and Engineering <span class="org">@ Ștefan cel Mare University (USV)</span></h3><span class="entry-meta">Suceava, Romania · 2026 – 2028</span></div>
+            <ul class="bullets">
+                <li>Probabilistic algorithms and metaheuristic techniques</li>
+                <li>Databases: Oracle, PL/SQL, MongoDB, serverless</li>
+                <li>Parallel processing (PYNQ Xilinx)</li>
+                <li>Data warehousing and data mining</li>
+                <li>Ambient intelligence and augmented reality</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Professional Python Diploma <span class="org">@ Wantsome Academy IT</span></h3><span class="entry-meta">Iași, Romania · 2021</span></div>
+            <ul class="bullets">
+                <li>Python, Flask, REST APIs, HTML5, CSS</li>
+                <li>OOP, data structures, algorithms</li>
+                <li>Git, GitLab and GitHub</li>
+                <li><a href="https://drive.google.com/file/d/1c72Gid3mzVxkbI0TBcHw4Xy30Ih9wD5c/view" target="_blank" rel="noopener">Diploma ↗</a></li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Online courses <span class="org">@ Udemy</span></h3><span class="entry-meta">Online · 2020 – 2022</span></div>
+            <ul class="bullets">
+                <li>AWS Solutions Architect Associate · <a href="https://udemy-certificate.s3.amazonaws.com/pdf/UC-14bf4396-1e23-4dda-ab1d-4cfe3c6df46a.pdf" target="_blank" rel="noopener">certificate ↗</a></li>
+                <li>Docker Swarm and Kubernetes · <a href="https://www.udemy.com/certificate/UC-ddef7e61-d902-44a3-a85a-bd95fe1de603/" target="_blank" rel="noopener">certificate ↗</a></li>
+                <li>Algorithms and data structures</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Bachelor’s Degree, Modern History <span class="org">@ Alexandru Ioan Cuza University (UAIC)</span></h3><span class="entry-meta">Iași, Romania · 2011 – 2014</span></div>
+            <ul class="bullets">
+                <li>History, pedagogy and English</li>
+            </ul>
+            <div class="entry-head"><h3 class="entry-title">Diploma, Computer Science <span class="org">@ C.T.R.</span></h3><span class="entry-meta">Rădăuți, Romania · 2007 – 2011</span></div>
+            <ul class="bullets">
+                <li>C++ and mathematics</li>
+                <li>Languages: English and German</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title"><span class="num">06</span> CONTACT <span class="sub">// say hi</span></h2>
+            <ul class="contact-info">
+                <li class="email-row"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg><a id="contact-email" href="mailto:vasile.hij@protonmail.com">vasile.hij@protonmail.com</a><button type="button" class="copy-btn" data-copy="vasile.hij@protonmail.com" data-copy-name="Email" data-copy-source="contact-email" title="Copy email" aria-label="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8V3zM5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v10h10V9H5z"/></svg><span class="copy-label">copy</span></button><span class="copy-status" role="status" aria-live="polite"></span></li>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Suceava, Romania / London, Manchester, UK</li>
+            </ul>
+            <form class="contact-form" action="https://formspree.io/f/mbdqgldo" method="POST">
+                <div class="row">
+                    <label>name<input type="text" name="name" autocomplete="name" required></label>
+                    <label>email<input type="email" name="email" autocomplete="email" required></label>
+                </div>
+                <label>message<textarea name="message" rows="5" required></textarea></label>
+                <button type="submit">send →</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="wrap footer">
+        <p>No cookies, no tracking, no personal data collected.</p>
+        <p>© 2022–2026 vasilehij.com · a Digital Wire Labs site</p>
     </footer>
-    <button id="scroll-btn" onclick="toggleScroll()" title="Scroll">&#8595;</button>
-    <script src="script.js"></script>
+
+    <button id="scroll-btn" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+    <script src="assets/js/script.js"></script>
 </body>
 
 </html>
