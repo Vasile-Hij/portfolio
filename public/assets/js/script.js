@@ -51,6 +51,7 @@ const monthsNow = () => {
 
 const career = document.querySelector('.career');
 const pods = career ? [...career.querySelectorAll('.pod')] : [];
+let selectedYear = new Date().getFullYear();
 
 pods.filter((pod) => pod.classList.contains('parent')).forEach((parent) => {
     const children = [];
@@ -86,7 +87,7 @@ function renderCareer(nowMonths) {
     const ticks = career.querySelector('.career-years');
     ticks.replaceChildren();
     for (let year = firstTick; year <= currentYear; year += 2) {
-        ticks.insertAdjacentHTML('beforeend', `<span style="left:${pct(year * 12)}">${year}</span>`);
+        ticks.insertAdjacentHTML('beforeend', `<button type="button" data-year="${year}" style="left:${pct(year * 12)}" aria-label="Open roles from ${year}" aria-pressed="${year === selectedYear}">${year}</button>`);
     }
 
     pods.forEach((pod) => {
@@ -103,6 +104,34 @@ function renderCareer(nowMonths) {
     });
 }
 
+const podEnd = (pod) => (pod.dataset.end ? toMonths(pod.dataset.end) : monthsNow());
+
+function openYear(year) {
+    pods.forEach((pod) => {
+        pod.open = !pod.classList.contains('child') && toMonths(pod.dataset.start) <= year * 12 + 11 && podEnd(pod) >= year * 12;
+    });
+}
+
+function selectYear(year) {
+    selectedYear = year;
+    career.querySelectorAll('.career-years [data-year]').forEach((el) => {
+        el.setAttribute('aria-pressed', Number(el.dataset.year) === year);
+    });
+    if (year) openYear(year);
+}
+
+if (career) {
+    career.querySelector('.career-years').addEventListener('click', (event) => {
+        const button = event.target.closest('[data-year]');
+        if (!button) return;
+        selectYear(Number(button.dataset.year));
+    });
+    career.querySelector('.career-reset').addEventListener('click', () => {
+        pods.forEach((pod) => { pod.open = false; });
+        selectYear(null);
+    });
+}
+
 function renderDates() {
     const nowMonths = monthsNow();
     document.querySelectorAll('[data-years-since]').forEach((el) => {
@@ -116,6 +145,7 @@ function renderDates() {
 }
 
 let renderedMonth = renderDates();
+if (career) selectYear(selectedYear);
 const refreshIfNewMonth = () => {
     if (monthsNow() !== renderedMonth) renderedMonth = renderDates();
 };
@@ -217,4 +247,17 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
             if (status) status.textContent = '';
         }, COPY_RESET_MS);
     });
+});
+
+const BLAZE_CARDS = '.card, .project, .entry, .stat, .map-card, .stack-row, .info-card, .contact-form, .hero-actions .btn';
+const touchOnly = window.matchMedia('(hover: none)');
+let litCard = null;
+
+document.addEventListener('click', (event) => {
+    if (!touchOnly.matches) return;
+    const card = event.target.closest(BLAZE_CARDS);
+    if (card === litCard) return;
+    litCard?.classList.remove('lit');
+    litCard = card;
+    litCard?.classList.add('lit');
 });

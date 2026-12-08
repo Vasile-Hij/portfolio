@@ -317,6 +317,29 @@ site-footer {
     font-size: 0.875rem;
     font-weight: 300;
     line-height: 1.6;
+    --badge-blaze:
+        0 0 0 1px color-mix(in srgb, var(--accent-soft) 60%, transparent),
+        0 0 14px 1px color-mix(in srgb, var(--glow) 60%, transparent),
+        0 0 32px 4px color-mix(in srgb, var(--glow) 30%, transparent);
+    box-shadow: var(--badge-blaze);
+}
+
+@keyframes badge-blaze {
+    from {
+        scale: 1;
+        box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent;
+    }
+
+    to {
+        scale: 1.1;
+        box-shadow: var(--badge-blaze);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .badge {
+        animation: badge-blaze 3s ease-in-out 0.6s both;
+    }
 }
 
 .dot {
@@ -571,7 +594,13 @@ site-footer {
     display: grid;
     grid-template-columns: 14rem 1fr;
     gap: 0.75rem 2rem;
-    padding: 0.9rem 0;
+    margin-inline: -1rem;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+}
+
+.stack-row:is(:hover, .lit) {
+    border-radius: var(--radius-panel);
 }
 
 .stack-row + .stack-row {
@@ -630,13 +659,10 @@ site-footer {
     background: var(--surface);
     color: var(--ink);
     box-shadow: var(--shadow);
-    transition: border-color 0.2s, transform 0.2s;
 }
 
 .project:hover {
     text-decoration: none;
-    border-color: color-mix(in srgb, var(--accent-soft) 60%, var(--line));
-    transform: translateY(-4px);
 }
 
 .project-media {
@@ -809,9 +835,50 @@ site-footer {
     height: 1.4em;
 }
 
-.career-years span {
+.career-years button {
     position: absolute;
     transform: translateX(-50%);
+    padding: 0.1rem 0.35rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.career-years button:hover,
+.career-years button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent-soft);
+}
+
+.career-role {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.career-reset {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, rotate 0.4s;
+}
+
+.career-reset:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent-soft);
+    rotate: -180deg;
 }
 
 .pod summary {
@@ -980,8 +1047,18 @@ site-footer {
     display: grid;
     grid-template-columns: 6rem 1fr;
     gap: 1rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--line);
+    padding: 1rem 1.25rem;
+}
+
+.contact-info .info-card + .info-card {
+    margin-top: 0.75rem;
+}
+
+.contact-info .info-card {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
 }
 
 .info-label {
@@ -1364,11 +1441,33 @@ site-footer {
         line-height: 1.6;
     }
 
+    .badge {
+        max-width: 88%;
+    }
+
     .career-body {
         padding: 1.25rem 0.75rem 1rem;
     }
 
     .career-head {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "role" "years";
+        gap: 0.6rem;
+    }
+
+    .career-role {
+        grid-area: role;
+    }
+
+    .career-years {
+        grid-area: years;
+    }
+
+    .career-years button {
+        padding: 0.1rem 0.2rem;
+    }
+
+    .career-head > span:nth-last-child(-n + 2) {
         display: none;
     }
 
@@ -1439,4 +1538,44 @@ h3,
 .pod-body h3 {
     font-weight: 600;
     letter-spacing: 0;
+}
+
+.card,
+.project,
+.entry,
+.stat,
+.map-card,
+.stack-row,
+.info-card,
+.contact-form,
+.hero-actions .btn {
+    transition: scale 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.2s, color 0.2s;
+}
+
+:is(.card, .project, .entry, .stat, .map-card, .stack-row, .info-card, .contact-form):is(:hover, .lit) {
+    position: relative;
+    z-index: 1;
+    border-color: color-mix(in srgb, var(--accent-soft) 70%, var(--line));
+    box-shadow:
+        0 0 0 2px color-mix(in srgb, var(--accent-soft) 65%, transparent),
+        0 0 20px 2px color-mix(in srgb, var(--glow) 65%, transparent),
+        0 0 50px 6px color-mix(in srgb, var(--glow) 35%, transparent);
+}
+
+.hero-actions .btn:is(:hover, .lit) {
+    box-shadow:
+        0 0 0 2px color-mix(in srgb, var(--accent-soft) 65%, transparent),
+        0 0 14px 1px color-mix(in srgb, var(--glow) 65%, transparent),
+        0 0 32px 4px color-mix(in srgb, var(--glow) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :is(.card, .project, .entry, .stat, .map-card, .stack-row, .info-card, .contact-form, .hero-actions .btn):is(:hover, .lit) {
+        scale: 1.03;
+    }
+
+    .js .reveal.in {
+        transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        transition-delay: var(--delay, 0s), var(--delay, 0s), 0s, 0s, 0s;
+    }
 }
