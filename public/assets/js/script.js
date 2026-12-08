@@ -40,50 +40,54 @@ siteTheme.media.addEventListener('change', () => {
 
 syncToggle();
 
-const career = document.querySelector('.career');
-
-if (career) {
-    const toMonths = (ym) => {
-        const [y, m] = ym.split('-').map(Number);
-        return y * 12 + m - 1;
-    };
+const toMonths = (ym) => {
+    const [y, m] = ym.split('-').map(Number);
+    return y * 12 + m - 1;
+};
+const monthsNow = () => {
     const now = new Date();
-    const nowMonths = now.getFullYear() * 12 + now.getMonth();
-    const pods = [...career.querySelectorAll('.pod')];
+    return now.getFullYear() * 12 + now.getMonth();
+};
+
+const career = document.querySelector('.career');
+const pods = career ? [...career.querySelectorAll('.pod')] : [];
+
+pods.filter((pod) => pod.classList.contains('parent')).forEach((parent) => {
+    const children = [];
+    for (let next = parent.nextElementSibling; next?.classList.contains('child'); next = next.nextElementSibling) children.push(next);
+    if (!children.length) return;
+    parent.classList.add('has-children');
+    parent.querySelector('.pod-name').dataset.count = children.length;
+    const sync = () => children.forEach((child) => {
+        child.hidden = !parent.open;
+        if (!parent.open) child.open = false;
+    });
+    parent.addEventListener('toggle', sync);
+    sync();
+});
+
+const age = (months) => {
+    const y = Math.floor(months / 12);
+    const m = months % 12;
+    return y ? `${y}y${m ? `${m}mo` : ''}` : `${m}mo`;
+};
+
+function renderCareer(nowMonths) {
     const firstYear = Math.min(...pods.map((pod) => Number(pod.dataset.start.slice(0, 4))));
-    const lastYear = now.getFullYear() + 1;
-    const years = lastYear - firstYear;
+    const currentYear = Math.floor(nowMonths / 12);
+    const years = currentYear + 1 - firstYear;
     const pct = (months) => `${((months - firstYear * 12) / (years * 12)) * 100}%`;
-    const firstEven = firstYear + (firstYear % 2);
+    const firstTick = firstYear + ((currentYear - firstYear) % 2);
 
     const table = career.querySelector('.career-table');
     table.style.setProperty('--grid-step', `${200 / years}%`);
-    table.style.setProperty('--grid-pos', `${(100 * (firstEven - firstYear)) / (years - 2)}%`);
+    table.style.setProperty('--grid-pos', `${(100 * (firstTick - firstYear)) / (years - 2)}%`);
 
     const ticks = career.querySelector('.career-years');
-    for (let year = firstEven; year < lastYear; year += 2) {
+    ticks.replaceChildren();
+    for (let year = firstTick; year <= currentYear; year += 2) {
         ticks.insertAdjacentHTML('beforeend', `<span style="left:${pct(year * 12)}">${year}</span>`);
     }
-
-    const age = (months) => {
-        const y = Math.floor(months / 12);
-        const m = months % 12;
-        return y ? `${y}y${m ? `${m}mo` : ''}` : `${m}mo`;
-    };
-
-    pods.filter((pod) => pod.classList.contains('parent')).forEach((parent) => {
-        const children = [];
-        for (let next = parent.nextElementSibling; next?.classList.contains('child'); next = next.nextElementSibling) children.push(next);
-        if (!children.length) return;
-        parent.classList.add('has-children');
-        parent.querySelector('.pod-name').dataset.count = children.length;
-        const sync = () => children.forEach((child) => {
-            child.hidden = !parent.open;
-            if (!parent.open) child.open = false;
-        });
-        parent.addEventListener('toggle', sync);
-        sync();
-    });
 
     pods.forEach((pod) => {
         const start = toMonths(pod.dataset.start);
@@ -98,6 +102,26 @@ if (career) {
         status.classList.toggle('running', running);
     });
 }
+
+function renderDates() {
+    const nowMonths = monthsNow();
+    document.querySelectorAll('[data-years-since]').forEach((el) => {
+        el.textContent = `${Math.floor((nowMonths - toMonths(el.dataset.yearsSince) + 1) / 12)}+`;
+    });
+    document.querySelectorAll('[data-current-year]').forEach((el) => {
+        el.textContent = Math.floor(nowMonths / 12);
+    });
+    if (pods.length) renderCareer(nowMonths);
+    return nowMonths;
+}
+
+let renderedMonth = renderDates();
+const refreshIfNewMonth = () => {
+    if (monthsNow() !== renderedMonth) renderedMonth = renderDates();
+};
+setInterval(refreshIfNewMonth, 60 * 60 * 1000);
+document.addEventListener('visibilitychange', refreshIfNewMonth);
+document.addEventListener('footer-loaded', renderDates);
 
 const revealed = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {

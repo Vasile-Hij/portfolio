@@ -20,6 +20,7 @@ Live at [vasilehij.com](https://vasilehij.com)
 - Layout adapted from the [Peaky](https://github.com/aymu-dev/peaky-astro-template) template (MIT, © Aymu), ported to plain HTML/CSS: Inter + JetBrains Mono fonts, the purple palette of the previous design with a glow, rounded cards, pill tags, plus a matching light palette
 - Sticky header, fade-up reveal on scroll (off with reduced motion or no JS)
 - Experience as a career timeline card: a bar per job (duration and Current/Past computed from the dates), each row expands to the job details, and companies with several roles collapse them into one group
+- Dates stay current with no redeploy: the Experience durations and Current status, the "years in Python & Django" on the home page and the footer year are computed from today's date, and refresh on an open page when the month changes
 - Responsive, with visible keyboard focus and inline SVG icons (no icon font)
 - Contact page: social links, email with a copy button, location, and a map of Europe marking the UK and Romania with Suceava, London and Manchester (inline SVG drawn from [Natural Earth](https://www.naturalearthdata.com/) public-domain data, follows the theme)
 - Contact form powered by Formspree, with an email format check before sending

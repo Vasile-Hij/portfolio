@@ -50,6 +50,9 @@ customElements.define('site-footer', class extends HTMLElement {
     connectedCallback() {
         fetch('/partials/footer.html')
             .then((response) => response.text())
-            .then((html) => { this.innerHTML = html; });
+            .then((html) => {
+                this.innerHTML = html;
+                document.dispatchEvent(new Event('footer-loaded'));
+            });
     }
 });
