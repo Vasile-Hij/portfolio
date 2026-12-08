@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects — Vasile Hij</title>
+    <meta name="description"
+        content="Side projects by Vasile Hij: a solar inverter controller, Advent of Code solutions, a smart robot mower in Home Assistant, and this site." />
+    <meta property="og:title" content="Projects — Vasile Hij" />
+    <meta property="og:description"
+        content="Side projects by Vasile Hij: a solar inverter controller, Advent of Code solutions, a smart robot mower in Home Assistant, and this site." />
+    <link rel="canonical" href="https://vasilehij.com/projects">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vasilehij.com/projects" />
+    <meta name="theme-color" content="#0e0b14" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/icons/site.webmanifest">
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/layout.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <site-header page="projects"></site-header>
+
+    <main id="main">
+        <section id="projects" class="section page-first">
+            <div class="wrap">
+                <div class="section-head centered reveal">
+                    <h1 class="eyebrow">Projects</h1>
+                    <p class="page-lead">Side projects built in my own time, from home automation to advent of code challenge.</p>
+                </div>
+                <div class="projects">
+                    <a class="project reveal" href="https://github.com/Vasile-Hij/inverter-daxtromn-agh-controller" target="_blank" rel="noopener">
+                        <div class="project-media">
+                            <img class="theme-img theme-img--light" src="/assets/img/solar_light.svg" alt="Energy flow between solar, grid, battery and home" loading="lazy" width="480" height="180">
+                            <img class="theme-img theme-img--dark" src="/assets/img/solar_dark.svg" alt="Energy flow between solar, grid, battery and home" loading="lazy" width="480" height="180">
+                        </div>
+                        <div class="project-body">
+                            <h3>Inverter Daxtromn AGH Controller<span class="arrow" aria-hidden="true">↗</span></h3>
+                            <p>Raspberry Pi controller for a 10.2 kW solar inverter and LiFePO4 battery: battery strategy, N-PE bonding relay and Home Assistant over MQTT.</p>
+                            <div class="tags"><span class="tag">Python</span><span class="tag">Raspberry Pi</span><span class="tag">MQTT</span><span class="tag">Home Assistant</span></div>
+                        </div>
+                    </a>
+                    <a class="project reveal" href="https://github.com/Vasile-Hij/advent_of_code_puzzle" target="_blank" rel="noopener">
+                        <div class="project-media">
+                            <img class="theme-img theme-img--light" src="/assets/img/aoc_light.svg" alt="Advent calendar with stars and a code tree" loading="lazy" width="480" height="180">
+                            <img class="theme-img theme-img--dark" src="/assets/img/aoc_dark.svg" alt="Advent calendar with stars and a code tree" loading="lazy" width="480" height="180">
+                        </div>
+                        <div class="project-body">
+                            <h3>Advent Of Code Puzzle<span class="arrow" aria-hidden="true">↗</span></h3>
+                            <p>Python data structures and algorithms through Advent of Code puzzles.</p>
+                            <div class="tags"><span class="tag">Python</span></div>
+                        </div>
+                    </a>
+                    <a class="project reveal" href="https://github.com/Vasile-Hij/Parkside_Mower_HA" target="_blank" rel="noopener">
+                        <div class="project-media">
+                            <img class="theme-img theme-img--light" src="/assets/img/mower_light.svg" alt="Robot mower with two zones controlled from Home Assistant" loading="lazy" width="480" height="180">
+                            <img class="theme-img theme-img--dark" src="/assets/img/mower_dark.svg" alt="Robot mower with two zones controlled from Home Assistant" loading="lazy" width="480" height="180">
+                        </div>
+                        <div class="project-body">
+                            <h3>Integrations of non-smart mower Parkside in Home Assistant<span class="arrow" aria-hidden="true">↗</span></h3>
+                            <p>Makes a non-smart robot lawn mower smart: ESPHome inside the mower, two mowing zones, battery protection and theft alarm in Home Assistant.</p>
+                            <div class="tags"><span class="tag">ESPHome</span><span class="tag">ESP8266</span><span class="tag">Home Assistant</span></div>
+                        </div>
+                    </a>
+                    <a class="project reveal" href="https://github.com/Vasile-Hij/portfolio" target="_blank" rel="noopener">
+                        <div class="project-media">
+                            <img class="theme-img theme-img--light" src="/assets/img/light-dark_light.svg" alt="Person at a desk with a light and dark theme screen" loading="lazy" width="480" height="180">
+                            <img class="theme-img theme-img--dark" src="/assets/img/light-dark_dark.svg" alt="Person at a desk with a light and dark theme screen" loading="lazy" width="480" height="180">
+                        </div>
+                        <div class="project-body">
+                            <h3>Portfolio Site<span class="arrow" aria-hidden="true">↗</span></h3>
+                            <p>This site. Plain HTML, CSS and JS with a light / auto / dark theme.</p>
+                            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <site-pager page="projects"></site-pager>
+    </main>
+
+    <site-footer></site-footer>
+
+    <button id="scroll-btn" type="button" title="Back to top" aria-label="Back to top">&#8593;</button>
+    <script src="/assets/js/script.js"></script>
+</body>
+
+</html>
