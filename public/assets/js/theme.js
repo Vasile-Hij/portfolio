@@ -1,7 +1,7 @@
 (function () {
     var KEY = 'theme';
     var MODES = ['light', 'auto', 'dark'];
-    var DEFAULT_MODE = 'auto';
+    var DEFAULT_MODE = 'dark';
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     var root = document.documentElement;
 
