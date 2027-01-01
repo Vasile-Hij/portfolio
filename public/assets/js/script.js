@@ -135,7 +135,7 @@ if (career) {
 function renderDates() {
     const nowMonths = monthsNow();
     document.querySelectorAll('[data-years-since]').forEach((el) => {
-        el.textContent = `${Math.floor((nowMonths - toMonths(el.dataset.yearsSince) + 1) / 12)}+`;
+        el.textContent = `${Math.floor((nowMonths - toMonths(el.dataset.yearsSince) + 1) / 12)}`;
     });
     document.querySelectorAll('[data-current-year]').forEach((el) => {
         el.textContent = Math.floor(nowMonths / 12);
